@@ -2,7 +2,7 @@
 
 Python için küçük, bağımlılıksız Türkçe metin araçları.
 
-> **Durum:** Geliştirme aşamasında. Aşağıdakilerden şu an Python işlevleri ile `harfce upper`, `harfce lower` ve `harfce slug` komutları hazır. Paket PyPI'da yayımlanmadı.
+> **Durum:** Geliştirme aşamasında. Aşağıdaki işlevler ve komutlar hazır, kullanım belgesi yazılıyor. Paket PyPI'da yayımlanmadı.
 
 ## v0.1 hedefi
 

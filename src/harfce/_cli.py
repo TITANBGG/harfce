@@ -10,6 +10,7 @@ from importlib import metadata
 
 from harfce._case import lower, upper
 from harfce._slug import slugify
+from harfce._sort import sort_key
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -21,6 +22,7 @@ def _parser() -> argparse.ArgumentParser:
         ("upper", "büyük harfe çevir"),
         ("lower", "küçük harfe çevir"),
         ("slug", "URL'ye uygun slug üret"),
+        ("sort", "Türk alfabesine göre sırala"),
     ):
         command = commands.add_parser(name, help=help_text, description=help_text)
         command.add_argument(
@@ -58,8 +60,10 @@ def _run(options: argparse.Namespace) -> Iterable[str]:
             return map(upper, texts)
         case "lower":
             return map(lower, texts)
-        case _:
+        case "slug":
             return (slugify(text, options.separator) for text in texts)
+        case _:
+            return sorted(texts, key=sort_key)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
