@@ -2,7 +2,7 @@
 
 Python için küçük, bağımlılıksız Türkçe metin araçları.
 
-> **Durum:** Geliştirme aşamasında. Aşağıdakilerden şu an yalnızca `upper`, `lower`, `sort_key` ve `slugify` hazır. Paket PyPI'da yayımlanmadı.
+> **Durum:** Geliştirme aşamasında. Aşağıdakilerden şu an Python işlevleri ile `harfce upper` ve `harfce lower` komutları hazır. Paket PyPI'da yayımlanmadı.
 
 ## v0.1 hedefi
 
