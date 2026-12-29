@@ -54,6 +54,21 @@ def test_slug_keeps_one_output_line_per_input_line() -> None:
     assert (result.returncode, result.stdout) == (0, b"bir-sey\n\niki\n")
 
 
+@pytest.mark.parametrize(
+    ("args", "stdin", "expected"),
+    [
+        ([], "şeker\nçay\nsu\ncam\n", "cam\nçay\nsu\nşeker\n"),
+        (["şeker", "çay", "su", "cam"], "", "cam\nçay\nsu\nşeker\n"),
+        # Yinelenen ve boş satırlar, CRLF ve satır sonu olmayan son satır
+        ([], "su\r\n\r\nçay\r\nsu\r\ncam", "\ncam\nçay\nsu\nsu\n"),
+        ([], "", ""),
+    ],
+)
+def test_sort(args: list[str], stdin: str, expected: str) -> None:
+    result = run("sort", *args, stdin=stdin.encode())
+    assert (result.returncode, result.stdout, result.stderr) == (0, expected.encode(), b"")
+
+
 def test_invalid_utf8_input_is_a_short_error() -> None:
     result = run("upper", stdin=b"iyi\n\xff\n")
     assert result.returncode == 1
