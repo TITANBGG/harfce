@@ -27,6 +27,8 @@ def run(*args: str, stdin: bytes = b"") -> subprocess.CompletedProcess[bytes]:
         (["lower", "IŞIK"], "ışık\n"),
         (["upper", "ısı", "iğne yaprak"], "ISI\nİĞNE YAPRAK\n"),
         (["upper", ""], "\n"),
+        (["slug", "Çığır Açan Şeyler!"], "cigir-acan-seyler\n"),
+        (["slug", "--separator", "_", "Merhaba Dünya"], "merhaba_dunya\n"),
     ],
 )
 def test_arguments(args: list[str], expected: str) -> None:
@@ -45,6 +47,11 @@ def test_arguments(args: list[str], expected: str) -> None:
 def test_standard_input(stdin: str, expected: str) -> None:
     result = run("upper", stdin=stdin.encode())
     assert (result.returncode, result.stdout, result.stderr) == (0, expected.encode(), b"")
+
+
+def test_slug_keeps_one_output_line_per_input_line() -> None:
+    result = run("slug", stdin="Bir Şey\n!!!\nİki\n".encode())
+    assert (result.returncode, result.stdout) == (0, b"bir-sey\n\niki\n")
 
 
 def test_invalid_utf8_input_is_a_short_error() -> None:
