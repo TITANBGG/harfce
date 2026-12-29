@@ -28,6 +28,8 @@ def test_uppercase_letters_follow_the_same_order() -> None:
         [" ", "-", "1", "a"],
         ["dosya1", "dosya10", "dosya2"],
         ["", "a"],
+        # Î, ICU'dan farklı olarak î ile aynı harf sayılır.
+        ["ı", "I", "i", "İ", "î", "Î", "j"],
     ],
 )
 def test_sorts_words(expected: list[str]) -> None:

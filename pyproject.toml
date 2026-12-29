@@ -19,6 +19,8 @@ dependencies = []
 
 [dependency-groups]
 dev = ["mypy>=2.5", "pytest>=9.2", "ruff>=0.17"]
+# Sıralamayı ICU ile karşılaştıran test için. Derlemek libicu-dev gerektirir.
+icu = ["pyicu>=2.16; sys_platform == 'linux'"]
 
 [build-system]
 requires = ["uv_build>=0.11.7,<0.15"]

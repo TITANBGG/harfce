@@ -90,6 +90,9 @@ dev = [
     { name = "pytest" },
     { name = "ruff" },
 ]
+icu = [
+    { name = "pyicu", marker = "sys_platform == 'linux'" },
+]
 
 [package.metadata]
 
@@ -99,6 +102,7 @@ dev = [
     { name = "pytest", specifier = ">=9.2" },
     { name = "ruff", specifier = ">=0.17" },
 ]
+icu = [{ name = "pyicu", marker = "sys_platform == 'linux'", specifier = ">=2.16" }]
 
 [[package]]
 name = "iniconfig"
@@ -311,6 +315,12 @@ sdist = { url = "https://files.pythonhosted.org/packages/79/ed/5d12f19e8ad5e6a2b
 wheels = [
     { url = "https://files.pythonhosted.org/packages/1e/69/7571ad1e4f4bc84a53d917d18e4cf0b75c2c71b2ee5baeb44637a91c47f6/pygments-2.21.1-py3-none-any.whl", hash = "sha256:25abec17e464ad42ce80606a0f2f9d9097c59868e168ec41f28620c1d74f15e6", size = 1256096, upload-time = "2026-12-22T15:21:59.604Z" },
 ]
+
+[[package]]
+name = "pyicu"
+version = "2.17"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/b0/4e/e9537414644692b556b870716b47e43c54d9b8d314a2a004abca6f7492dd/pyicu-2.17.tar.gz", hash = "sha256:6138b95ac9592fa3983bf489e0c625e8fcfffd0c562a36a08269cecc4ffb48be", size = 270436, upload-time = "2026-10-23T12:25:55.596Z" }
 
 [[package]]
 name = "pytest"
