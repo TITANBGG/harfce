@@ -31,6 +31,9 @@ def sort_key(text: str) -> SortKey:
     >>> sorted(["dosya2", "dosya10"], key=sort_key)
     ['dosya10', 'dosya2']
 
+    Türkçe harf, rakam ve boşlukta sıra ICU'nun Türkçe sıralamasıyla aynıdır.
+    Tek fark Î'dir: ICU onu I ile, bu işlev î gibi i ile aynı yere koyar.
+
     Latin dışındaki harfler z'den sonra, kod noktası sırasıyla gelir.
     """
     letters: list[tuple[int, int]] = []
