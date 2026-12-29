@@ -9,6 +9,7 @@ from collections.abc import Iterable, Iterator, Sequence
 from importlib import metadata
 
 from harfce._case import lower, upper
+from harfce._slug import slugify
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -19,6 +20,7 @@ def _parser() -> argparse.ArgumentParser:
     for name, help_text in (
         ("upper", "büyük harfe çevir"),
         ("lower", "küçük harfe çevir"),
+        ("slug", "URL'ye uygun slug üret"),
     ):
         command = commands.add_parser(name, help=help_text, description=help_text)
         command.add_argument(
@@ -27,6 +29,10 @@ def _parser() -> argparse.ArgumentParser:
             metavar="METİN",
             help="işlenecek metinler; verilmezse standart girdi satır satır okunur",
         )
+        if name == "slug":
+            command.add_argument(
+                "--separator", default="-", metavar="AYIRICI", help="varsayılan: %(default)s"
+            )
     return parser
 
 
@@ -47,7 +53,13 @@ def _stdin_lines() -> Iterator[str]:
 
 def _run(options: argparse.Namespace) -> Iterable[str]:
     texts = options.texts or _stdin_lines()
-    return map({"upper": upper, "lower": lower}[options.command], texts)
+    match options.command:
+        case "upper":
+            return map(upper, texts)
+        case "lower":
+            return map(lower, texts)
+        case _:
+            return (slugify(text, options.separator) for text in texts)
 
 
 def main(argv: Sequence[str] | None = None) -> None:
