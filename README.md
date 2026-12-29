@@ -2,7 +2,7 @@
 
 Python için küçük, bağımlılıksız Türkçe metin araçları.
 
-> **Durum:** Geliştirme aşamasında. Aşağıdaki v0.1 işlevleri henüz yazılmadı ve paket PyPI'da yayımlanmadı.
+> **Durum:** Geliştirme aşamasında. Aşağıdakilerden şu an yalnızca `upper` ve `lower` hazır. Paket PyPI'da yayımlanmadı.
 
 ## v0.1 hedefi
 
